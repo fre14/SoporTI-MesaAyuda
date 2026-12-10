@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+*.local
+worker-configuration.d.ts
+
+# Archivos generados y datos sensibles
+*.tsbuildinfo
+docs/evidencias/claim-url.txt
