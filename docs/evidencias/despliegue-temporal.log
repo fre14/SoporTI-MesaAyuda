@@ -1,0 +1,102 @@
+Despliegue temporal de SoporTI en Cloudflare - 2026-12-10T13:33:25.977Z
+SoporTI - Mesa de Ayuda TI (OTI UNSCH) :: despliegue temporal en Cloudflare
+
+=== 1. Compilar (tsc + vite build) ===
+> npm run build
+> soporti-mesa-ayuda@1.0.0 build
+> tsc -b && vite build
+
+[36mvite v7.3.8 [32mbuilding soporti_app environment for production...[36m[39m
+transforming...
+[32m✓[39m 149 modules transformed.
+rendering chunks...
+Using secrets defined in .dev.vars
+[2mdist/soporti_app/[22m[32m.dev.vars      [39m[1m[2m  0.06 kB[22m[1m[22m
+[2mdist/soporti_app/[22m[32mwrangler.json  [39m[1m[2m  1.74 kB[22m[1m[22m
+[2mdist/soporti_app/[22m[36mindex.js       [39m[1m[2m319.31 kB[22m[1m[22m[2m │ map: 808.88 kB[22m
+[32m✓ built in 713ms[39m
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 1616 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/client/[22m[32m.assetsignore              [39m[1m[2m  0.02 kB[22m[1m[22m
+[2mdist/client/[22m[32mindex.html                 [39m[1m[2m  0.84 kB[22m[1m[22m[2m │ gzip:   0.49 kB[22m
+[2mdist/client/[22m[35massets/index-CLMoOZEX.css  [39m[1m[2m 37.81 kB[22m[1m[22m[2m │ gzip:   7.32 kB[22m
+[2mdist/client/[22m[36massets/index-D42KhFgR.js   [39m[1m[2m357.15 kB[22m[1m[22m[2m │ gzip: 103.62 kB[22m
+[32m✓ built in 2.07s[39m
+[33mnode_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[33mnode_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+
+=== 2. Configuración de despliegue lista (D1 automática, JWT_SECRET aleatorio) ===
+
+=== 3. Desplegar con cuenta temporal ===
+> npx wrangler deploy --temporary
+⛅️ wrangler 4.172.1 (update available 4.173.0)
+───────────────────────────────────────────────
+Using redirected Wrangler configuration.
+ - Configuration being used: "dist\soporti_app\wrangler.json"
+ - Original user's configuration: "wrangler.jsonc"
+ - Deploy configuration file: ".wrangler\deploy\config.json"
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+🌀 Building list of assets...
+✨ Read 5 files from the assets directory C:\Users\usuario\Downloads\UNSCH\SoporTI-MesaAyuda\dist\client
+🌀 Starting asset upload...
+🌀 Found 3 new or modified static assets to upload. Proceeding with upload...
++ /index.html
++ /assets/index-CLMoOZEX.css
++ /assets/index-D42KhFgR.js
+Uploaded 1 of 3 assets
+Uploaded 2 of 3 assets
+Uploaded 3 of 3 assets
+✨ Success! Uploaded 3 files (2.67 sec)
+
+Total Upload: 311.83 KiB / gzip: 67.65 KiB
+
+The following bindings need to be provisioned:
+Binding        Resource         
+env.DB         D1 Database      
+
+
+Provisioning DB (D1 Database)...
+Resource name found in config: soporti-db
+🌀 Creating new D1 Database "soporti-db"...
+✨ DB provisioned 🎉
+
+🎉 Resources provisioned, continuing with deployment...
+
+Worker Startup Time: 10 ms
+Your Worker has access to the following bindings:
+Binding                                                          Resource                  
+env.DB (soporti-db)                                              D1 Database               
+env.ASSETS                                                       Assets                    
+env.JWT_SECRET ("[oculto]")      Environment Variable      
+
+Uploaded soporti-app (10.99 sec)
+Deployed soporti-app triggers (2.59 sec)
+  https://soporti-app.creative-pedestrian.workers.dev
+Current Version ID: d135ade6-de4d-49b0-ac75-84016c741c2b
+Continuing means you accept Cloudflare's Terms of Service (https://www.cloudflare.com/terms/) and Privacy Policy (https://www.cloudflare.com/privacypolicy/).
+Solving proof-of-work challenge…
+Temporary account ready:
+	Account: Creative Pedestrian (created)
+	Claim within: 60 minutes
+	Claim URL: https://dash.cloudflare.com/claim-preview?claimToken=[oculto]
+
+=== 4. Verificación en producción: https://soporti-app.creative-pedestrian.workers.dev ===
+GET /api/health -> 200 {"status":"ok","service":"soporti-app","database":"connected"}
+POST /api/auth/login (admin) -> 200
+
+DESPLIEGUE COMPLETADO. URL pública: https://soporti-app.creative-pedestrian.workers.dev
+URL para reclamar la cuenta (válida 60 minutos): guardada en docs/evidencias/claim-url.txt

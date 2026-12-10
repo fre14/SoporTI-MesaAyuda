@@ -10,10 +10,15 @@ import { dashboardRoutes } from "./routes/dashboard.routes.ts";
 import { kbRoutes } from "./routes/kb.routes.ts";
 import { ticketsRoutes } from "./routes/tickets.routes.ts";
 import type { AppBindings } from "./types.ts";
+import { ensureDatabase } from "./bootstrap.ts";
 
 const app = new Hono<AppBindings>();
 
 app.use("/api/*", requestLogger);
+app.use("/api/*", async (c, next) => {
+  await ensureDatabase(c.env.DB);
+  await next();
+});
 app.onError(handleAppError);
 
 app.get("/api/health", async (c) => {
