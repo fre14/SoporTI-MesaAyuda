@@ -1,0 +1,13 @@
+✅ [API-01] GET /api/health responde 200 y BD conectada
+✅ [API-02] 401 sin sesión al consultar /api/tickets
+✅ [API-03] Login exitoso de los 3 roles (usuario, tecnico, admin)
+✅ [API-04] 403 cuando usuario intenta acceder a /api/dashboard/metrics
+✅ [API-05] Usuario registra un ticket y recibe código TK-XXXX
+✅ [API-06] Técnico se autoasigna el ticket (POST assign-self)
+✅ [API-07] Técnico cambia estado a En progreso
+✅ [API-08] Nota interna NO es visible para el usuario final (RN-06)
+✅ [API-09] Técnico resuelve el ticket con comentario obligatorio (RF-15)
+✅ [API-10] Búsqueda en Base de Conocimiento devuelve guías relevantes
+✅ [API-11] Métricas del Dashboard reflejan el ticket creado y resuelto
+
+🎉 Todas las pruebas de integración API pasaron (11/11).

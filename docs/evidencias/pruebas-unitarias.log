@@ -1,0 +1,26 @@
+
+ RUN  v5.1.2 /sessions/rcw-01ef7l6gfhcx7ptv4f5sqvdd/work/soporti
+
+ ✓ tests/state-machine.test.ts > Máquina de estados del ticket (RN-04) > define las transiciones permitidas entre los 5 estados 2ms
+ ✓ tests/state-machine.test.ts > Máquina de estados del ticket (RN-04) > permite al usuario solicitante confirmar cierre o reabrir solo desde Resuelto 1ms
+ ✓ tests/state-machine.test.ts > Máquina de estados del ticket (RN-04) > impide al técnico reabrir tickets Cerrados, pero le permite el flujo operativo 1ms
+ ✓ tests/state-machine.test.ts > Máquina de estados del ticket (RN-04) > permite únicamente al administrador reabrir excepcionalmente un ticket Cerrado 0ms
+ ✓ tests/rbac.test.ts > Reglas RBAC por rol (RF-03 / RN-06) > rechaza con 401 si no hay usuario autenticado 21ms
+ ✓ tests/rbac.test.ts > Reglas RBAC por rol (RF-03 / RN-06) > permite a usuario solo rutas habilitadas para su rol y bloquea staff/admin con 403 2ms
+ ✓ tests/rbac.test.ts > Reglas RBAC por rol (RF-03 / RN-06) > permite a técnico rutas de soporte pero bloquea rutas exclusivas de admin con 403 1ms
+ ✓ tests/rbac.test.ts > Reglas RBAC por rol (RF-03 / RN-06) > permite a admin acceder a todos los niveles 2ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > asigna las horas de SLA correctas por prioridad (RN-01) 3ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > clasifica como En tiempo cuando el consumo es menor al 80% 1ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > clasifica como En riesgo entre 80% y 100% del SLA 0ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > clasifica como Vencido cuando supera el 100% del SLA 0ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > pausa el reloj cuando el ticket está En espera y descuenta pausas previas (RN-02) 0ms
+ ✓ tests/sla.test.ts > Cálculo de SLA (RN-01 y RN-02) > detiene el reloj definitivamente al pasar a Resuelto o Cerrado 0ms
+ ✓ tests/security.test.ts > Seguridad: PBKDF2 y JWT (Web Crypto) > genera hashes PBKDF2-SHA256 con salt único y verifica contraseñas válidas e inválidas 87ms
+ ✓ tests/security.test.ts > Seguridad: PBKDF2 y JWT (Web Crypto) > verifica correctamente el hash semilla de 0002_seed.sql 31ms
+ ✓ tests/security.test.ts > Seguridad: PBKDF2 y JWT (Web Crypto) > firma y verifica JWT HMAC-SHA256 y rechaza tokens alterados o con secreto distinto 3ms
+
+ Test Files  4 passed (4)
+      Tests  17 passed (17)
+   Start at  13:17:17
+   Duration  294ms (tests 47%, import 40%, transform 9%, worker 4%)
+

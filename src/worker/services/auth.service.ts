@@ -93,6 +93,28 @@ export async function hashPassword(password: string): Promise<string> {
   return `pbkdf2_sha256$${PBKDF2_ITERATIONS}$${bytesToHex(salt)}$${bytesToHex(derived)}`;
 }
 
+/**
+ * Comparación en tiempo constante (evita ataques de temporización).
+ * Usa crypto.subtle.timingSafeEqual del runtime de Cloudflare Workers y,
+ * si no existe (por ejemplo en Node durante las pruebas), una comparación XOR equivalente.
+ */
+function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  const subtle = crypto.subtle as SubtleCrypto & {
+    timingSafeEqual?: (x: ArrayBufferView, y: ArrayBufferView) => boolean;
+  };
+  if (typeof subtle.timingSafeEqual === "function") {
+    return subtle.timingSafeEqual(a, b);
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a[i] ^ b[i];
+  }
+  return diff === 0;
+}
+
 export async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
   const parts = storedHash.split("$");
   if (parts.length !== 4 || parts[0] !== "pbkdf2_sha256") {
@@ -111,7 +133,7 @@ export async function verifyPassword(password: string, storedHash: string): Prom
   if (actualBytes.length !== expectedBytes.length) {
     return false;
   }
-  return crypto.subtle.timingSafeEqual(actualBytes, expectedBytes);
+  return constantTimeEqual(actualBytes, expectedBytes);
 }
 
 async function importHmacKey(secret: string): Promise<CryptoKey> {
@@ -164,7 +186,7 @@ export async function verifyJwtToken(token: string, secret: string): Promise<Jwt
     if (expectedSig.length !== providedSig.length) {
       return null;
     }
-    if (!crypto.subtle.timingSafeEqual(expectedSig, providedSig)) {
+    if (!constantTimeEqual(expectedSig, providedSig)) {
       return null;
     }
 
