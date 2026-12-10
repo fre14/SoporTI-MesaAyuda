@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard del Administrador | SoporTI – OTI UNSCH</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#747783",
+            "secondary": "#7f5700",
+            "inverse-primary": "#b1c5ff",
+            "on-primary-fixed-variant": "#144296",
+            "surface-variant": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#604100",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffdead",
+            "tertiary-fixed": "#ffdbcd",
+            "on-tertiary-container": "#ff9162",
+            "background": "#f8f9ff",
+            "on-primary-fixed": "#001947",
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#6a4800",
+            "primary-container": "#0b3d91",
+            "secondary-fixed-dim": "#ffba3b",
+            "on-surface-variant": "#434652",
+            "primary-fixed-dim": "#b1c5ff",
+            "tertiary-container": "#762900",
+            "surface-tint": "#345baf",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface": "#f8f9ff",
+            "surface-container-high": "#dce9ff",
+            "on-background": "#0b1c30",
+            "on-primary-container": "#8dadff",
+            "surface-bright": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "tertiary": "#521a00",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary-fixed": "#360f00",
+            "inverse-surface": "#213145",
+            "outline-variant": "#c4c6d3",
+            "surface-dim": "#cbdbf5",
+            "on-surface": "#0b1c30",
+            "secondary-container": "#feb316",
+            "on-error-container": "#93000a",
+            "primary": "#002869",
+            "tertiary-fixed-dim": "#ffb597",
+            "on-secondary-fixed": "#281900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .tabular-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Semáforo SLA institucional */
+    .sla-ok {
+      background-color: #DCFCE7;
+      color: #166534;
+    }
+    .sla-ok-dot {
+      background-color: #16A34A;
+    }
+    .sla-risk {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+    .sla-risk-dot {
+      background-color: #D97706;
+    }
+    .sla-overdue {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+    .sla-overdue-dot {
+      background-color: #DC2626;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- Barra de navegación superior -->
+<header class="bg-primary-container text-on-primary shadow-sm sticky top-0 z-30">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Izquierda: Logo + Enlaces -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<span class="font-headline font-bold text-lg tracking-tight text-on-primary">SoporTI OTI - UNSCH</span>
+</a>
+<!-- Navegación Desktop -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+<a class="px-3.5 py-2 rounded-lg text-sm font-semibold text-secondary-container bg-primary/40 border-b-2 border-secondary-container transition-colors" href="#">
+            Dashboard
+          </a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/30 transition-colors" href="#">
+            Tickets
+          </a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/30 transition-colors" href="#">
+            Usuarios y Categorías
+          </a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/30 transition-colors" href="#">
+            Base de conocimiento
+          </a>
+</nav>
+</div>
+<!-- Derecha: Perfil y Cerrar sesión -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2.5 pr-3 border-r border-primary/40">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center text-xs font-bold">
+            JO
+          </div>
+<div class="text-right leading-tight">
+<p class="text-xs font-semibold text-on-primary">Jefe OTI · Administrador</p>
+<p class="text-[11px] text-primary-fixed-dim">Oficina de TI</p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary-fixed hover:text-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span class="hidden sm:inline">Cerrar sesión</span>
+</a>
+<!-- Botón menú móvil -->
+<button aria-label="Abrir menú" class="md:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary/40" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Menú móvil desplegable -->
+<div class="hidden md:hidden bg-primary px-4 pb-4 pt-2 space-y-1" id="mobile-menu">
+<a class="block px-3 py-2 rounded-lg text-sm font-semibold text-secondary-container bg-primary-container" href="#">Dashboard</a>
+<a class="block px-3 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:bg-primary-container" href="#">Tickets</a>
+<a class="block px-3 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:bg-primary-container" href="#">Usuarios y Categorías</a>
+<a class="block px-3 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:bg-primary-container" href="#">Base de conocimiento</a>
+</div>
+</header>
+<!-- Contenido principal -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
+<!-- Encabezado de página -->
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline font-bold text-2xl md:text-3xl text-on-surface tracking-tight">
+          Panel de control gerencial OTI
+        </h1>
+<p class="text-sm text-on-surface-variant mt-1">
+          Monitoreo operativo de incidencias, cumplimiento de SLA y asignación de soporte técnico.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Selector de rango de fechas -->
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">calendar_today</span>
+<select aria-label="Rango de fechas" class="pl-9 pr-8 py-2 text-sm font-medium bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container shadow-sm cursor-pointer" id="date-range">
+<option selected="" value="30">Últimos 30 días</option>
+<option value="7">Últimos 7 días</option>
+<option value="90">Últimos 90 días</option>
+<option value="365">Año académico 2025</option>
+</select>
+</div>
+<!-- Botón Exportar CSV -->
+<button class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-surface-container-lowest text-primary-container border border-outline-variant rounded-lg hover:bg-surface-container-low active:scale-95 transition-all shadow-sm" id="export-csv-btn" type="button">
+<span class="material-symbols-outlined text-lg">download</span>
+          Exportar CSV
+        </button>
+</div>
+</section>
+<!-- Fila superior de KPIs (4 tarjetas) -->
+<section aria-label="Indicadores clave de rendimiento" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Tarjeta 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Total de tickets</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">confirmation_number</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<p class="font-headline font-bold text-3xl text-on-surface">148</p>
+<span class="text-xs font-medium text-on-surface-variant">+12% vs. mes ant.</span>
+</div>
+</article>
+<!-- Tarjeta 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Tickets abiertos / activos</span>
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">pending_actions</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<p class="font-headline font-bold text-3xl text-on-surface">23</p>
+<span class="text-xs font-medium text-secondary">5 críticos</span>
+</div>
+</article>
+<!-- Tarjeta 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Tiempo promedio de resolución</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">schedule</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<p class="font-headline font-bold text-3xl text-on-surface">6.4 h</p>
+<span class="text-xs font-medium text-on-surface-variant">Meta: &lt; 8.0 h</span>
+</div>
+</article>
+<!-- Tarjeta 4 -->
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Cumplimiento de SLA</span>
+<div class="w-9 h-9 rounded-lg sla-ok flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<p class="font-headline font-bold text-3xl text-on-surface">91.2%</p>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold sla-ok">
+<span class="w-2 h-2 rounded-full sla-ok-dot"></span>
+            En tiempo
+          </span>
+</div>
+</article>
+</section>
+<!-- Sección de gráficos en dos columnas -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Columna izquierda: Donut "Tickets por estado" -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline font-bold text-lg text-on-surface">Tickets por estado</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Distribución actual de los 148 tickets registrados</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">donut_large</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-8 my-auto">
+<!-- Gráfico Donut SVG -->
+<div class="relative w-44 h-44 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<!-- Fondo -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#e5eeff" stroke-width="4.5"></circle>
+<!-- Cerrado: 72 (48.6%) -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#0b3d91" stroke-dasharray="48.6 51.4" stroke-dashoffset="0" stroke-width="4.5"></circle>
+<!-- Resuelto: 53 (35.8%) -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#16A34A" stroke-dasharray="35.8 64.2" stroke-dashoffset="-48.6" stroke-width="4.5"></circle>
+<!-- En progreso: 11 (7.4%) -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#feb316" stroke-dasharray="7.4 92.6" stroke-dashoffset="-84.4" stroke-width="4.5"></circle>
+<!-- Abierto: 8 (5.4%) -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#DC2626" stroke-dasharray="5.4 94.6" stroke-dashoffset="-91.8" stroke-width="4.5"></circle>
+<!-- En espera: 4 (2.7%) -->
+<circle cx="18" cy="18" fill="transparent" r="15.9155" stroke="#747783" stroke-dasharray="2.8 97.2" stroke-dashoffset="-97.2" stroke-width="4.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline font-bold text-2xl text-on-surface">148</span>
+<span class="text-[11px] font-medium text-on-surface-variant">Total</span>
+</div>
+</div>
+<!-- Leyenda clara con valores numéricos -->
+<ul class="w-full sm:w-auto flex-1 space-y-2.5 text-sm">
+<li class="flex items-center justify-between gap-4">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-error shrink-0"></span>
+                Abierto
+              </span>
+<span class="font-semibold text-on-surface tabular-code">8</span>
+</li>
+<li class="flex items-center justify-between gap-4">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-secondary-container shrink-0"></span>
+                En progreso
+              </span>
+<span class="font-semibold text-on-surface tabular-code">11</span>
+</li>
+<li class="flex items-center justify-between gap-4">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-outline shrink-0"></span>
+                En espera
+              </span>
+<span class="font-semibold text-on-surface tabular-code">4</span>
+</li>
+<li class="flex items-center justify-between gap-4">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm sla-ok-dot shrink-0"></span>
+                Resuelto
+              </span>
+<span class="font-semibold text-on-surface tabular-code">53</span>
+</li>
+<li class="flex items-center justify-between gap-4">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="w-3 h-3 rounded-sm bg-primary-container shrink-0"></span>
+                Cerrado
+              </span>
+<span class="font-semibold text-on-surface tabular-code">72</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Columna derecha: Barras horizontales "Tickets por categoría" -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline font-bold text-lg text-on-surface">Tickets por categoría</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Incidencias agrupadas por área de atención TI</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">bar_chart</span>
+</div>
+<div class="space-y-4 my-auto">
+<!-- Internet/WiFi -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-medium text-on-surface">Internet/WiFi</span>
+<span class="font-semibold text-on-surface tabular-code">46</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- Correo Institucional -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-medium text-on-surface">Correo Institucional</span>
+<span class="font-semibold text-on-surface tabular-code">34</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 61%;"></div>
+</div>
+</div>
+<!-- Equipos de Laboratorio -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-medium text-on-surface">Equipos de Laboratorio</span>
+<span class="font-semibold text-on-surface tabular-code">29</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 52%;"></div>
+</div>
+</div>
+<!-- Impresoras -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-medium text-on-surface">Impresoras</span>
+<span class="font-semibold text-on-surface tabular-code">21</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 38%;"></div>
+</div>
+</div>
+<!-- Sistema Académico -->
+<div>
+<div class="flex items-center justify-between text-sm mb-1.5">
+<span class="font-medium text-on-surface">Sistema Académico</span>
+<span class="font-semibold text-on-surface tabular-code">18</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 32%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabla inferior: Tickets críticos o con SLA en riesgo -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-error">warning</span>
+<h2 class="font-headline font-bold text-lg text-on-surface">Tickets críticos o con SLA en riesgo</h2>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">Asignación rápida y seguimiento prioritario</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-xs font-semibold uppercase tracking-wider border-b border-outline-variant/60">
+<th class="py-3.5 px-4">Código</th>
+<th class="py-3.5 px-4">Solicitante y ubicación</th>
+<th class="py-3.5 px-4">Título y categoría</th>
+<th class="py-3.5 px-4">Prioridad</th>
+<th class="py-3.5 px-4">Estado</th>
+<th class="py-3.5 px-4">Semáforo SLA</th>
+<th class="py-3.5 px-4">Responsable</th>
+<th class="py-3.5 px-4 text-right">Acción rápida</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm">
+<!-- Fila 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-primary-container tabular-code whitespace-nowrap">TK-0018</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Mg. Carlos Quispe</p>
+<p class="text-xs text-on-surface-variant">Fac. Ingeniería de Minas · Pab. H</p>
+</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Caída total de enlace WiFi en aulas</p>
+<p class="text-xs text-on-surface-variant">Internet/WiFi</p>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold sla-overdue">Crítica</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-on-surface">Abierto</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold sla-overdue">
+<span class="w-2 h-2 rounded-full sla-overdue-dot"></span>
+                  Vencido
+                </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<select aria-label="Responsable TK-0018" class="text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+<option selected="" value="">Por asignar</option>
+<option value="1">Ing. Luis Mendoza</option>
+<option value="2">Téc. Ana Paredes</option>
+<option value="3">Ing. Jorge Huamán</option>
+</select>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-primary-container text-on-primary rounded-lg hover:bg-primary active:scale-95 transition-all" onclick="assignTicket('TK-0018')" type="button">
+                  Asignar
+                </button>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-primary-container tabular-code whitespace-nowrap">TK-0021</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Lic. María Flores</p>
+<p class="text-xs text-on-surface-variant">Dirección de Admisión · Ciudad Univ.</p>
+</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Error de acceso al Sistema Académico</p>
+<p class="text-xs text-on-surface-variant">Sistema Académico</p>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold sla-overdue">Crítica</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-on-surface">En progreso</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold sla-risk">
+<span class="w-2 h-2 rounded-full sla-risk-dot"></span>
+                  En riesgo
+                </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<select aria-label="Responsable TK-0021" class="text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+<option value="">Por asignar</option>
+<option selected="" value="1">Ing. Luis Mendoza</option>
+<option value="2">Téc. Ana Paredes</option>
+<option value="3">Ing. Jorge Huamán</option>
+</select>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-surface-container-lowest text-primary-container border border-outline-variant rounded-lg hover:bg-surface-container-low active:scale-95 transition-all" onclick="viewTicket('TK-0021')" type="button">
+                  Ver detalle
+                </button>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-primary-container tabular-code whitespace-nowrap">TK-0024</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Dr. Raúl Ayala</p>
+<p class="text-xs text-on-surface-variant">Laboratorio de Cómputo 03</p>
+</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">12 equipos sin red para examen parcial</p>
+<p class="text-xs text-on-surface-variant">Equipos de Laboratorio</p>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold sla-risk">Alta</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-on-surface">Abierto</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold sla-risk">
+<span class="w-2 h-2 rounded-full sla-risk-dot"></span>
+                  En riesgo
+                </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<select aria-label="Responsable TK-0024" class="text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+<option selected="" value="">Por asignar</option>
+<option value="1">Ing. Luis Mendoza</option>
+<option value="2">Téc. Ana Paredes</option>
+<option value="3">Ing. Jorge Huamán</option>
+</select>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-primary-container text-on-primary rounded-lg hover:bg-primary active:scale-95 transition-all" onclick="assignTicket('TK-0024')" type="button">
+                  Asignar
+                </button>
+</td>
+</tr>
+<!-- Fila 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-primary-container tabular-code whitespace-nowrap">TK-0027</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Sra. Elena Vargas</p>
+<p class="text-xs text-on-surface-variant">Secretaría General · Rectorado</p>
+</td>
+<td class="py-3.5 px-4">
+<p class="font-medium text-on-surface">Bloqueo de cuenta de correo institucional</p>
+<p class="text-xs text-on-surface-variant">Correo Institucional</p>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold sla-risk">Alta</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap text-on-surface">En espera</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold sla-overdue">
+<span class="w-2 h-2 rounded-full sla-overdue-dot"></span>
+                  Vencido
+                </span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<select aria-label="Responsable TK-0027" class="text-xs font-medium bg-surface-container-lowest border border-outline-variant rounded-lg px-2.5 py-1.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+<option value="">Por asignar</option>
+<option value="1">Ing. Luis Mendoza</option>
+<option selected="" value="2">Téc. Ana Paredes</option>
+<option value="3">Ing. Jorge Huamán</option>
+</select>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-surface-container-lowest text-primary-container border border-outline-variant rounded-lg hover:bg-surface-container-low active:scale-95 transition-all" onclick="viewTicket('TK-0027')" type="button">
+                  Ver detalle
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Pie de página institucional (Shared Component Footer) -->
+<footer class="border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface mt-auto">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<nav aria-label="Enlaces del pie de página" class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Base de Conocimiento</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Políticas de Uso</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Soporte OTI</a>
+</nav>
+</div>
+</footer>
+<!-- Notificación Toast para feedback de acciones -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface text-sm font-medium shadow-lg" id="toast">
+<span class="material-symbols-outlined text-secondary-container text-lg">check_circle</span>
+<span id="toast-message">Acción completada</span>
+</div>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const rangeText = document.getElementById('date-range').selectedOptions[0].text;
+      showToast(`Exportando reporte CSV (${rangeText})...`);
+    });
+
+    function assignTicket(code) {
+      showToast(`Ticket ${code} asignado correctamente.`);
+    }
+
+    function viewTicket(code) {
+      showToast(`Abriendo detalle del ticket ${code}...`);
+    }
+  </script>
+</body></html>

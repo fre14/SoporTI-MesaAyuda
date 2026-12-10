@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iniciar Sesión – SoporTI OTI UNSCH</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb597",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c4c6d3",
+            "surface-tint": "#345baf",
+            "on-secondary-fixed": "#281900",
+            "primary-fixed-dim": "#b1c5ff",
+            "secondary": "#7f5700",
+            "secondary-fixed-dim": "#ffba3b",
+            "tertiary-fixed": "#ffdbcd",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "background": "#f8f9ff",
+            "inverse-primary": "#b1c5ff",
+            "on-secondary-container": "#6a4800",
+            "primary-container": "#0b3d91",
+            "surface": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#feb316",
+            "outline": "#747783",
+            "inverse-on-surface": "#eaf1ff",
+            "on-background": "#0b1c30",
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "surface-dim": "#cbdbf5",
+            "tertiary-container": "#762900",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary-container": "#ff9162",
+            "error": "#ba1a1a",
+            "surface-variant": "#d3e4fe",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-fixed-variant": "#144296",
+            "on-primary-container": "#8dadff",
+            "tertiary": "#521a00",
+            "error-container": "#ffdad6",
+            "primary": "#002869",
+            "primary-fixed": "#dae2ff",
+            "surface-container-high": "#dce9ff",
+            "on-surface-variant": "#434652",
+            "on-primary-fixed": "#001947",
+            "inverse-surface": "#213145",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#ffdead",
+            "on-secondary-fixed-variant": "#604100"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col justify-between antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Main Split Layout -->
+<main class="flex-1 flex flex-col lg:flex-row w-full">
+<!-- Left Institutional Panel -->
+<section class="relative w-full lg:w-5/12 xl:w-1/2 bg-primary-container text-on-primary flex flex-col justify-between p-8 sm:p-12 lg:p-16 overflow-hidden">
+<!-- Subtle decorative background pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-secondary-container blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-on-primary-container blur-3xl"></div>
+</div>
+<!-- Top Brand Header -->
+<div class="relative z-10">
+<div class="inline-flex items-center gap-3.5 bg-primary/40 border border-on-primary-container/30 px-4 py-2.5 rounded-xl backdrop-blur-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+</div>
+<div>
+<span class="block font-headline font-extrabold text-lg tracking-tight text-on-primary leading-none">SoporTI</span>
+<span class="block text-xs font-medium text-primary-fixed-dim mt-0.5">OTI – UNSCH</span>
+</div>
+</div>
+</div>
+<!-- Center Institutional Message -->
+<div class="relative z-10 my-10 lg:my-0 max-w-lg">
+<div class="inline-flex items-center gap-2 text-secondary-fixed-dim text-xs font-semibold tracking-wide mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>Mesa de Ayuda TI Institucional</span>
+</div>
+<h1 class="font-headline font-bold text-3xl sm:text-4xl lg:text-5xl text-on-primary tracking-tight leading-tight mb-5">
+          Soporte técnico ágil para la comunidad universitaria
+        </h1>
+<p class="text-primary-fixed text-base sm:text-lg leading-relaxed">
+          Gestiona tus incidencias, solicitudes de equipamiento, accesos a sistemas académicos y soporte de conectividad desde un solo lugar.
+        </p>
+</div>
+<!-- Bottom Service Hours Card -->
+<div class="relative z-10 bg-primary/50 border border-on-primary-container/25 rounded-xl p-5 backdrop-blur-sm max-w-lg">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/20 text-secondary-fixed-dim flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-xl">schedule</span>
+</div>
+<div>
+<h2 class="font-headline font-semibold text-sm text-on-primary mb-1">Horarios de atención presencial y remota</h2>
+<p class="text-sm text-primary-fixed-dim leading-relaxed">
+              Lunes a Viernes de <span class="text-on-primary font-medium">8:00 a.m. a 1:00 p.m.</span> y de <span class="text-on-primary font-medium">2:00 p.m. a 5:00 p.m.</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Login Form Panel -->
+<section class="w-full lg:w-7/12 xl:w-1/2 bg-background flex items-center justify-center p-6 sm:p-10 lg:p-16">
+<div class="w-full max-w-md">
+<!-- White Login Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/60 p-7 sm:p-9">
+<div class="mb-7">
+<h2 class="font-headline font-bold text-2xl text-on-surface tracking-tight">Iniciar sesión</h2>
+<p class="text-sm text-on-surface-variant mt-1.5">
+              Ingresa con tus credenciales institucionales de la UNSCH.
+            </p>
+</div>
+<form class="space-y-5" id="loginForm" novalidate="">
+<!-- Institutional Email -->
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="email">
+                Correo institucional
+              </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-2.5 text-sm text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/25 focus:border-primary-container transition-colors" id="email" name="email" placeholder="usuario@unsch.edu.pe" required="" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-sm font-medium text-on-surface" for="password">
+                  Contraseña
+                </label>
+<a class="text-xs font-medium text-primary-container hover:text-primary transition-colors" href="#">
+                  ¿Olvidaste tu contraseña?
+                </a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+<input class="block w-full pl-11 pr-11 py-2.5 text-sm text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/25 focus:border-primary-container transition-colors" id="password" name="password" placeholder="Ingresa tu contraseña" required="" type="password"/>
+<button aria-label="Mostrar u ocultar contraseña" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-on-surface-variant hover:text-on-surface transition-colors" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-xl" id="toggleIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Form Feedback Message (Hidden by default) -->
+<div class="hidden rounded-lg p-3 text-xs font-medium flex items-center gap-2" id="formFeedback"></div>
+<!-- Primary Submit Button -->
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-sm py-3 px-4 rounded-lg shadow-sm transition-all duration-150 active:scale-[0.99] flex items-center justify-center gap-2" id="submitBtn" type="submit">
+<span>Iniciar sesión</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</form>
+<!-- Register Link -->
+<div class="mt-6 pt-5 border-t border-outline-variant/50 text-center">
+<p class="text-sm text-on-surface-variant">
+              ¿No tienes cuenta?
+              <a class="font-semibold text-primary-container hover:text-primary transition-colors ml-1" href="#">
+                Regístrate
+              </a>
+</p>
+</div>
+</div>
+<!-- Highlighted Self-Service Knowledge Base Link -->
+<a class="mt-5 group flex items-center justify-between gap-4 bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 rounded-xl p-4 transition-all duration-200" href="#">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-on-surface group-hover:text-primary-container transition-colors">
+                Base de Conocimiento (Autoatención)
+              </h3>
+<p class="text-xs text-on-surface-variant mt-0.5">
+                Resuelve fallas frecuentes sin esperar atención técnica.
+              </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container group-hover:translate-x-0.5 transition-all">chevron_right</span>
+</a>
+<!-- Discreet Role Access Note -->
+<div class="mt-5 flex items-center justify-center gap-2 text-xs text-on-surface-variant text-center">
+<span class="material-symbols-outlined text-sm text-outline">info</span>
+<span>Acceso habilitado según perfil asignado: <strong class="font-medium text-on-surface">Usuario</strong>, <strong class="font-medium text-on-surface">Técnico</strong> o <strong class="font-medium text-on-surface">Administrador</strong>.</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Component: Footer -->
+<footer class="docked full-width bottom-0 border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface flat no shadows">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<nav aria-label="Enlaces del pie de página" class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Base de Conocimiento</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Políticas de Uso</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Soporte OTI</a>
+</nav>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const togglePassword = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('toggleIcon');
+      const loginForm = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const formFeedback = document.getElementById('formFeedback');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // Toggle password visibility
+      togglePassword.addEventListener('click', () => {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      // Form validation & micro-interaction
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        formFeedback.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'bg-surface-container', 'text-primary');
+
+        if (!email || !email.includes('@')) {
+          formFeedback.classList.add('bg-error-container', 'text-on-error-container');
+          formFeedback.innerHTML = '<span class="material-symbols-outlined text-base">error</span><span>Por favor, ingresa un correo institucional válido.</span>';
+          emailInput.focus();
+          return;
+        }
+
+        if (!password) {
+          formFeedback.classList.add('bg-error-container', 'text-on-error-container');
+          formFeedback.innerHTML = '<span class="material-symbols-outlined text-base">error</span><span>Por favor, ingresa tu contraseña.</span>';
+          passwordInput.focus();
+          return;
+        }
+
+        // Simulate loading state
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+        submitBtn.innerHTML = '<span>Verificando credenciales...</span>';
+
+        setTimeout(() => {
+          formFeedback.classList.add('bg-surface-container', 'text-primary');
+          formFeedback.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span><span>Acceso verificado. Redirigiendo al panel de SoporTI...</span>';
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+          submitBtn.innerHTML = '<span>Iniciar sesión</span><span class="material-symbols-outlined text-lg">arrow_forward</span>';
+        }, 900);
+      });
+    });
+  </script>
+</body></html>

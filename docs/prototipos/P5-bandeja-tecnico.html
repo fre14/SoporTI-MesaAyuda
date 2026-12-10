@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bandeja del técnico | SoporTI – Mesa de Ayuda TI (OTI UNSCH)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb597",
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#213145",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#521a00",
+            "surface-tint": "#345baf",
+            "on-secondary-container": "#6a4800",
+            "surface-variant": "#d3e4fe",
+            "error-container": "#ffdad6",
+            "surface": "#f8f9ff",
+            "on-background": "#0b1c30",
+            "background": "#f8f9ff",
+            "inverse-primary": "#b1c5ff",
+            "on-secondary-fixed": "#281900",
+            "on-primary": "#ffffff",
+            "primary": "#002869",
+            "secondary-container": "#feb316",
+            "surface-container-low": "#eff4ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-highest": "#d3e4fe",
+            "on-surface-variant": "#434652",
+            "secondary-fixed": "#ffdead",
+            "on-primary-container": "#8dadff",
+            "on-primary-fixed": "#001947",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#dae2ff",
+            "secondary-fixed-dim": "#ffba3b",
+            "surface-container-high": "#dce9ff",
+            "primary-fixed-dim": "#b1c5ff",
+            "secondary": "#7f5700",
+            "on-tertiary-container": "#ff9162",
+            "on-secondary-fixed-variant": "#604100",
+            "surface-bright": "#f8f9ff",
+            "outline-variant": "#c4c6d3",
+            "on-tertiary-fixed": "#360f00",
+            "primary-container": "#0b3d91",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary-fixed-variant": "#144296",
+            "tertiary-container": "#762900",
+            "on-surface": "#0b1c30",
+            "outline": "#747783",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col antialiased">
+<!-- 1. Barra superior de navegación -->
+<header class="bg-primary-container text-on-primary shadow-md sticky top-0 z-30">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Logo y enlaces -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<span class="font-headline font-extrabold text-lg tracking-tight text-on-primary">SoporTI OTI - UNSCH</span>
+</a>
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+<a class="px-3.5 py-2 rounded-lg text-sm font-semibold text-secondary-container bg-primary/50 flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span>Bandeja técnica</span>
+</a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/30 flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span>Base de conocimiento</span>
+</a>
+</nav>
+</div>
+<!-- Perfil y cerrar sesión -->
+<div class="flex items-center gap-3 sm:gap-4">
+<div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-primary/40">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-fixed font-bold text-xs flex items-center justify-center">
+            CM
+          </div>
+<span class="text-xs sm:text-sm font-medium text-on-primary">Carlos Mendoza · Técnico OTI</span>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/40 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span class="hidden sm:inline">Cerrar sesión</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Contenido principal -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
+<!-- 2. Encabezado principal y 3 tarjetas resumen -->
+<section class="space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<p class="text-xs font-semibold tracking-wider text-primary-container mb-1">Mesa de Ayuda TI · OTI UNSCH</p>
+<h1 class="font-headline font-bold text-2xl sm:text-3xl text-on-surface tracking-tight">Bandeja de atención técnica</h1>
+</div>
+<p class="text-xs text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary-container">schedule</span>
+<span>Actualizado hace un momento</span>
+</p>
+</div>
+<!-- 3 Tarjetas resumen rápidas -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/60 flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-on-surface-variant">Sin asignar</p>
+<p class="font-headline font-bold text-3xl text-primary-container mt-1 tabular-nums" id="count-unassigned">4 tickets</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">mark_email_unread</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/60 flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-on-surface-variant">Mis tickets activos</p>
+<p class="font-headline font-bold text-3xl text-on-surface mt-1 tabular-nums" id="count-mine">6 tickets</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">assignment_ind</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant/60 flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-on-surface-variant">En riesgo/vencidos</p>
+<p class="font-headline font-bold text-3xl text-error mt-1 tabular-nums">3 tickets</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Barra de pestañas/filtros segmentados + buscador y selectores -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 space-y-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<!-- Pestañas segmentadas -->
+<div aria-label="Filtro de bandeja" class="inline-flex p-1 rounded-lg bg-surface-container-low border border-outline-variant/50 self-start" role="tablist">
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-primary-container text-on-primary shadow-sm transition-all" data-tab="sin-asignar" type="button">
+            Sin asignar
+          </button>
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" data-tab="mis-tickets" type="button">
+            Mis tickets
+          </button>
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" data-tab="todos" type="button">
+            Todos
+          </button>
+</div>
+<!-- Buscador y selectores -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-3 flex-1 lg:justify-end">
+<div class="relative min-w-[210px]">
+<span class="material-symbols-outlined text-on-surface-variant text-lg absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-outline-variant bg-surface text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary-container focus:ring-primary-container" id="search-code" placeholder="Buscar código TK-XXXX..." type="text"/>
+</div>
+<select class="py-2 pl-3 pr-8 text-sm rounded-lg border border-outline-variant bg-surface text-on-surface focus:border-primary-container focus:ring-primary-container" id="filter-estado">
+<option value="">Estado: Todos</option>
+<option value="Abierto">Abierto</option>
+<option value="En progreso">En progreso</option>
+<option value="En espera">En espera</option>
+</select>
+<select class="py-2 pl-3 pr-8 text-sm rounded-lg border border-outline-variant bg-surface text-on-surface focus:border-primary-container focus:ring-primary-container" id="filter-prioridad">
+<option value="">Prioridad: Todas</option>
+<option value="Crítica">Crítica</option>
+<option value="Alta">Alta</option>
+<option value="Media">Media</option>
+<option value="Baja">Baja</option>
+</select>
+<select class="py-2 pl-3 pr-8 text-sm rounded-lg border border-outline-variant bg-surface text-on-surface focus:border-primary-container focus:ring-primary-container" id="filter-categoria">
+<option value="">Categoría: Todas</option>
+<option value="Internet/WiFi">Internet/WiFi</option>
+<option value="Correo Institucional">Correo Institucional</option>
+<option value="Sistemas Académicos">Sistemas Académicos</option>
+<option value="Hardware/Impresoras">Hardware/Impresoras</option>
+</select>
+</div>
+</div>
+</section>
+<!-- 4. Tabla operativa -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/60 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/70 text-xs font-semibold text-on-surface-variant">
+<th class="py-3.5 px-4 whitespace-nowrap">Código</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Solicitante y ubicación</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Título y categoría</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Prioridad</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Estado</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Semáforo SLA</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Responsable</th>
+<th class="py-3.5 px-4 whitespace-nowrap text-right">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm" id="tickets-tbody">
+<!-- Fila 1: Sin asignar -->
+<tr class="ticket-row hover:bg-surface-container-low/50 transition-colors" data-categoria="Internet/WiFi" data-code="TK-0018" data-estado="Abierto" data-prioridad="Crítica" data-responsable="Por asignar">
+<td class="py-4 px-4 font-mono font-semibold text-primary-container tabular-nums whitespace-nowrap">TK-0018</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Lucía Huamán</p>
+<p class="text-xs text-on-surface-variant">Pabellón H - Lab 01</p>
+</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Sin acceso a WiFi institucional</p>
+<p class="text-xs text-on-surface-variant">Internet/WiFi</p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-error-container text-on-error-container">Crítica</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-surface-container text-on-surface">Abierto</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Vencido
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant italic whitespace-nowrap responsable-cell">Por asignar</td>
+<td class="py-4 px-4 text-right whitespace-nowrap action-cell">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm" onclick="tomarTicket(this)" type="button">
+                  Tomar ticket
+                </button>
+</td>
+</tr>
+<!-- Fila 2: Sin asignar -->
+<tr class="ticket-row hover:bg-surface-container-low/50 transition-colors" data-categoria="Sistemas Académicos" data-code="TK-0014" data-estado="Abierto" data-prioridad="Alta" data-responsable="Por asignar">
+<td class="py-4 px-4 font-mono font-semibold text-primary-container tabular-nums whitespace-nowrap">TK-0014</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Jorge Quispe</p>
+<p class="text-xs text-on-surface-variant">Facultad de Ingeniería - Decanato</p>
+</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Error al registrar notas en Intranet</p>
+<p class="text-xs text-on-surface-variant">Sistemas Académicos</p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">Alta</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-surface-container text-on-surface">Abierto</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  En riesgo
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant italic whitespace-nowrap responsable-cell">Por asignar</td>
+<td class="py-4 px-4 text-right whitespace-nowrap action-cell">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm" onclick="tomarTicket(this)" type="button">
+                  Tomar ticket
+                </button>
+</td>
+</tr>
+<!-- Fila 3: Asignado a Carlos Mendoza -->
+<tr class="ticket-row hover:bg-surface-container-low/50 transition-colors" data-categoria="Correo Institucional" data-code="TK-0011" data-estado="En progreso" data-prioridad="Media" data-responsable="Carlos Mendoza">
+<td class="py-4 px-4 font-mono font-semibold text-primary-container tabular-nums whitespace-nowrap">TK-0011</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">María Paredes</p>
+<p class="text-xs text-on-surface-variant">Oficina de Admisión - Piso 2</p>
+</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Restablecimiento de clave correo @unsch.edu.pe</p>
+<p class="text-xs text-on-surface-variant">Correo Institucional</p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">Media</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-primary-fixed text-on-primary-fixed">En progreso</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  En tiempo
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface font-medium whitespace-nowrap responsable-cell">Carlos Mendoza</td>
+<td class="py-4 px-4 text-right whitespace-nowrap action-cell">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-primary-container text-primary-container hover:bg-primary-fixed/40 transition-colors" type="button">
+                  Atender
+                </button>
+</td>
+</tr>
+<!-- Fila 4: Asignado a Carlos Mendoza -->
+<tr class="ticket-row hover:bg-surface-container-low/50 transition-colors" data-categoria="Hardware/Impresoras" data-code="TK-0009" data-estado="En espera" data-prioridad="Alta" data-responsable="Carlos Mendoza">
+<td class="py-4 px-4 font-mono font-semibold text-primary-container tabular-nums whitespace-nowrap">TK-0009</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Rosaura Méndez</p>
+<p class="text-xs text-on-surface-variant">Biblioteca Central - Módulo 3</p>
+</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Impresora en red no responde</p>
+<p class="text-xs text-on-surface-variant">Hardware/Impresoras</p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">Alta</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-secondary-fixed text-on-secondary-fixed">En espera</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  En riesgo
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface font-medium whitespace-nowrap responsable-cell">Carlos Mendoza</td>
+<td class="py-4 px-4 text-right whitespace-nowrap action-cell">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-primary-container text-primary-container hover:bg-primary-fixed/40 transition-colors" type="button">
+                  Atender
+                </button>
+</td>
+</tr>
+<!-- Fila 5: Sin asignar -->
+<tr class="ticket-row hover:bg-surface-container-low/50 transition-colors" data-categoria="Internet/WiFi" data-code="TK-0006" data-estado="Abierto" data-prioridad="Baja" data-responsable="Por asignar">
+<td class="py-4 px-4 font-mono font-semibold text-primary-container tabular-nums whitespace-nowrap">TK-0006</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Luis Alarcón</p>
+<p class="text-xs text-on-surface-variant">Pabellón B - Aula 204</p>
+</td>
+<td class="py-4 px-4">
+<p class="font-medium text-on-surface">Lentitud intermitente en punto de red</p>
+<p class="text-xs text-on-surface-variant">Internet/WiFi</p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant">Baja</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-surface-container text-on-surface">Abierto</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  En tiempo
+                </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant italic whitespace-nowrap responsable-cell">Por asignar</td>
+<td class="py-4 px-4 text-right whitespace-nowrap action-cell">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm" onclick="tomarTicket(this)" type="button">
+                  Tomar ticket
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Estado vacío cuando no hay coincidencias -->
+<div class="hidden py-12 px-4 text-center" id="empty-state">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">inbox</span>
+<p class="text-sm font-semibold text-on-surface">No se encontraron tickets con los filtros seleccionados</p>
+<p class="text-xs text-on-surface-variant mt-1">Intenta cambiar la pestaña o limpiar los criterios de búsqueda.</p>
+</div>
+</section>
+</main>
+<!-- 5. Footer institucional OTI UNSCH -->
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<nav aria-label="Enlaces institucionales" class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Base de Conocimiento</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Políticas de Uso</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#">Soporte OTI</a>
+</nav>
+</div>
+</footer>
+<script>
+    let activeTab = 'sin-asignar';
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const searchInput = document.getElementById('search-code');
+    const estadoSelect = document.getElementById('filter-estado');
+    const prioridadSelect = document.getElementById('filter-prioridad');
+    const categoriaSelect = document.getElementById('filter-categoria');
+    const emptyState = document.getElementById('empty-state');
+
+    function applyFilters() {
+      const rows = document.querySelectorAll('.ticket-row');
+      const query = searchInput.value.trim().toUpperCase();
+      const estado = estadoSelect.value;
+      const prioridad = prioridadSelect.value;
+      const categoria = categoriaSelect.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const code = row.dataset.code.toUpperCase();
+        const rowEstado = row.dataset.estado;
+        const rowPrioridad = row.dataset.prioridad;
+        const rowCategoria = row.dataset.categoria;
+        const rowResponsable = row.dataset.responsable;
+
+        let matchesTab = true;
+        if (activeTab === 'sin-asignar') {
+          matchesTab = rowResponsable === 'Por asignar';
+        } else if (activeTab === 'mis-tickets') {
+          matchesTab = rowResponsable === 'Carlos Mendoza';
+        }
+
+        const matchesSearch = !query || code.includes(query);
+        const matchesEstado = !estado || rowEstado === estado;
+        const matchesPrioridad = !prioridad || rowPrioridad === prioridad;
+        const matchesCategoria = !categoria || rowCategoria === categoria;
+
+        if (matchesTab && matchesSearch && matchesEstado && matchesPrioridad && matchesCategoria) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+        applyFilters();
+      });
+    });
+
+    [searchInput, estadoSelect, prioridadSelect, categoriaSelect].forEach(el => {
+      el.addEventListener('input', applyFilters);
+      el.addEventListener('change', applyFilters);
+    });
+
+    function tomarTicket(button) {
+      const row = button.closest('.ticket-row');
+      row.dataset.responsable = 'Carlos Mendoza';
+      const respCell = row.querySelector('.responsable-cell');
+      respCell.textContent = 'Carlos Mendoza';
+      respCell.classList.remove('italic', 'text-on-surface-variant');
+      respCell.classList.add('text-on-surface', 'font-medium');
+
+      const actionCell = row.querySelector('.action-cell');
+      actionCell.innerHTML = `<button type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-primary-container text-primary-container hover:bg-primary-fixed/40 transition-colors">Atender</button>`;
+
+      applyFilters();
+    }
+
+    applyFilters();
+  </script>
+</body></html>

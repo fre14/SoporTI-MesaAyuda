@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mis tickets – SoporTI OTI UNSCH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#ffdbcd",
+            "outline": "#747783",
+            "secondary-fixed-dim": "#ffba3b",
+            "surface-container": "#e5eeff",
+            "on-background": "#0b1c30",
+            "on-tertiary-container": "#ff9162",
+            "surface-tint": "#345baf",
+            "on-tertiary": "#ffffff",
+            "background": "#f8f9ff",
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "outline-variant": "#c4c6d3",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#7f5700",
+            "on-surface": "#0b1c30",
+            "surface-bright": "#f8f9ff",
+            "surface-container-highest": "#d3e4fe",
+            "on-secondary-fixed": "#281900",
+            "on-tertiary-fixed": "#360f00",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#dae2ff",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdead",
+            "tertiary": "#521a00",
+            "on-secondary-container": "#6a4800",
+            "secondary-container": "#feb316",
+            "on-primary-container": "#8dadff",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#001947",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#762900",
+            "on-surface-variant": "#434652",
+            "surface-dim": "#cbdbf5",
+            "primary-container": "#0b3d91",
+            "on-primary-fixed-variant": "#144296",
+            "surface-container-low": "#eff4ff",
+            "surface-container-high": "#dce9ff",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#604100",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed-dim": "#ffb597",
+            "primary": "#002869",
+            "inverse-primary": "#b1c5ff",
+            "surface": "#f8f9ff",
+            "inverse-surface": "#213145"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .sla-ontime {
+      background-color: #DCFCE7;
+      color: #166534;
+    }
+    .sla-ontime-dot {
+      background-color: #16A34A;
+    }
+    .sla-risk {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+    .sla-risk-dot {
+      background-color: #D97706;
+    }
+    .sla-overdue {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+    .sla-overdue-dot {
+      background-color: #DC2626;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body antialiased">
+<!-- Barra superior de navegación -->
+<header class="bg-primary-container text-on-primary shadow-sm sticky top-0 z-30">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Izquierda: Logo + Navegación -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline font-extrabold text-lg tracking-tight leading-none text-on-primary">SoporTI</span>
+<span class="text-xs font-medium text-primary-fixed leading-tight">OTI – UNSCH</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-1">
+<a class="px-3.5 py-2 rounded-lg text-sm font-semibold text-on-primary bg-primary/40 border-b-2 border-secondary-container flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg text-secondary-container">confirmation_number</span>
+<span>Mis tickets</span>
+</a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/25 flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span>Base de conocimiento</span>
+</a>
+</nav>
+</div>
+<!-- Derecha: Usuario y Cerrar sesión -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2.5 bg-primary/30 px-3 py-1.5 rounded-full">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-bold text-xs">
+            LH
+          </div>
+<span class="text-sm font-medium text-on-primary">Lucía Huamán · Estudiante</span>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-fixed hover:text-secondary-container transition-colors px-2 py-1.5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span class="hidden sm:inline">Cerrar sesión</span>
+</a>
+</div>
+</div>
+<!-- Navegación móvil -->
+<div class="md:hidden px-4 pb-2.5 flex items-center gap-2 overflow-x-auto">
+<a class="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-primary bg-primary/40 border-b-2 border-secondary-container whitespace-nowrap" href="#">
+        Mis tickets
+      </a>
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-primary-fixed hover:text-on-primary whitespace-nowrap" href="#">
+        Base de conocimiento
+      </a>
+</div>
+</header>
+<!-- Contenido principal -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-6">
+<!-- Encabezado de página -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">Mis tickets</h1>
+<p class="mt-1 text-sm text-on-surface-variant">Consulta el seguimiento, prioridad y tiempos de atención de tus solicitudes de soporte técnico.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-semibold text-sm px-5 py-2.5 rounded-lg shadow-sm transition-all active:scale-95 shrink-0" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>+ Nuevo ticket</span>
+</button>
+</div>
+<!-- Barra de filtros y búsqueda -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 shadow-sm">
+<div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+<!-- Búsqueda -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-xl pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 text-sm bg-surface border border-outline-variant rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" id="searchInput" placeholder="Buscar por código TK-XXXX o título..." type="text"/>
+</div>
+<!-- Filtro por estado -->
+<div class="w-full md:w-56">
+<select aria-label="Filtrar por estado" class="w-full px-3.5 py-2 text-sm bg-surface border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="statusFilter">
+<option value="Todos">Estado: Todos</option>
+<option value="Abierto">Abierto</option>
+<option value="En progreso">En progreso</option>
+<option value="En espera">En espera</option>
+<option value="Resuelto">Resuelto</option>
+<option value="Cerrado">Cerrado</option>
+</select>
+</div>
+<!-- Botón Limpiar -->
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-on-surface-variant bg-surface-container-low hover:bg-surface-container border border-outline-variant rounded-lg transition-colors active:scale-95" id="clearFiltersBtn" type="button">
+<span class="material-symbols-outlined text-lg">filter_alt_off</span>
+<span>Limpiar</span>
+</button>
+</div>
+</section>
+<!-- Tabla responsiva de tickets -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/60 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+<th class="py-3.5 px-4 whitespace-nowrap">Código</th>
+<th class="py-3.5 px-4 min-w-[260px]">Título y categoría</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Prioridad</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Estado</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Técnico asignado</th>
+<th class="py-3.5 px-4 whitespace-nowrap">Semáforo SLA</th>
+<th class="py-3.5 px-4 text-right whitespace-nowrap">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-sm" id="ticketsTableBody">
+<!-- Fila 1 -->
+<tr class="ticket-row hover:bg-surface-container-low/60 transition-colors" data-code="TK-0001" data-status="Abierto" data-title="Sin acceso a red WiFi Eduroam en Pabellón H">
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-mono font-semibold text-primary-container tabular-nums bg-primary-fixed/50 px-2 py-1 rounded">TK-0001</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface">Sin acceso a red WiFi Eduroam en Pabellón H</div>
+<div class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">wifi</span>
+<span>Internet/WiFi</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-error bg-error-container px-2.5 py-1 rounded-lg">
+                  Crítica
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed-variant">
+                  Abierto
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap text-on-surface-variant">
+                Por asignar
+              </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="sla-overdue inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
+<span class="sla-overdue-dot w-2 h-2 rounded-full"></span>
+                  Vencido
+                </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="ticket-row hover:bg-surface-container-low/60 transition-colors" data-code="TK-0004" data-status="En progreso" data-title="Restablecimiento de contraseña de correo institucional">
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-mono font-semibold text-primary-container tabular-nums bg-primary-fixed/50 px-2 py-1 rounded">TK-0004</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface">Restablecimiento de contraseña de correo institucional</div>
+<div class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">mail</span>
+<span>Correo Institucional</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-on-tertiary-fixed-variant bg-tertiary-fixed px-2.5 py-1 rounded-lg">
+                  Alta
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">
+                  En progreso
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap text-on-surface font-medium">
+                Carlos Mendoza
+              </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="sla-risk inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
+<span class="sla-risk-dot w-2 h-2 rounded-full"></span>
+                  En riesgo
+                </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="ticket-row hover:bg-surface-container-low/60 transition-colors" data-code="TK-0007" data-status="En espera" data-title="Error al descargar constancia de matrícula en SIGA">
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-mono font-semibold text-primary-container tabular-nums bg-primary-fixed/50 px-2 py-1 rounded">TK-0007</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface">Error al descargar constancia de matrícula en SIGA</div>
+<div class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">school</span>
+<span>Sistema Académico</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-on-secondary-fixed-variant bg-secondary-fixed px-2.5 py-1 rounded-lg">
+                  Media
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant">
+                  En espera
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap text-on-surface font-medium">
+                Ana Quispe
+              </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="sla-ontime inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
+<span class="sla-ontime-dot w-2 h-2 rounded-full"></span>
+                  En tiempo
+                </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</td>
+</tr>
+<!-- Fila 4 -->
+<tr class="ticket-row hover:bg-surface-container-low/60 transition-colors" data-code="TK-0012" data-status="Resuelto" data-title="Configuración de VPN institucional para acceso remoto">
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-mono font-semibold text-primary-container tabular-nums bg-primary-fixed/50 px-2 py-1 rounded">TK-0012</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface">Configuración de VPN institucional para acceso remoto</div>
+<div class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">wifi</span>
+<span>Internet/WiFi</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-lg">
+                  Baja
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold sla-ontime">
+                  Resuelto
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap text-on-surface font-medium">
+                Carlos Mendoza
+              </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="sla-ontime inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
+<span class="sla-ontime-dot w-2 h-2 rounded-full"></span>
+                  En tiempo
+                </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</td>
+</tr>
+<!-- Fila 5 -->
+<tr class="ticket-row hover:bg-surface-container-low/60 transition-colors" data-code="TK-0015" data-status="Cerrado" data-title="Actualización de datos en el aula virtual Moodle">
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="font-mono font-semibold text-primary-container tabular-nums bg-primary-fixed/50 px-2 py-1 rounded">TK-0015</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface">Actualización de datos en el aula virtual Moodle</div>
+<div class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-xs">school</span>
+<span>Sistema Académico</span>
+</div>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-lg">
+                  Baja
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant">
+                  Cerrado
+                </span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap text-on-surface font-medium">
+                Ana Quispe
+              </td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="sla-ontime inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold">
+<span class="sla-ontime-dot w-2 h-2 rounded-full"></span>
+                  En tiempo
+                </span>
+</td>
+<td class="py-4 px-4 text-right whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+<span>Ver detalle</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Estado vacío al filtrar -->
+<div class="hidden py-12 px-4 text-center" id="emptyState">
+<span class="material-symbols-outlined text-4xl text-outline">search_off</span>
+<p class="mt-2 text-sm font-semibold text-on-surface">No se encontraron tickets</p>
+<p class="mt-1 text-xs text-on-surface-variant">Prueba con otro código o cambia el filtro de estado.</p>
+</div>
+</section>
+</main>
+<!-- Footer institucional -->
+<footer class="border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface mt-auto">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<div class="flex items-center gap-6 font-body text-sm">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Base de Conocimiento</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Políticas de Uso</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Soporte OTI</a>
+</div>
+</div>
+</footer>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const clearBtn = document.getElementById('clearFiltersBtn');
+    const rows = document.querySelectorAll('.ticket-row');
+    const emptyState = document.getElementById('emptyState');
+
+    function filterTickets() {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const code = row.dataset.code.toLowerCase();
+        const title = row.dataset.title.toLowerCase();
+        const rowStatus = row.dataset.status;
+
+        const matchesQuery = !query || code.includes(query) || title.includes(query);
+        const matchesStatus = status === 'Todos' || rowStatus === status;
+
+        if (matchesQuery && matchesStatus) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    searchInput.addEventListener('input', filterTickets);
+    statusFilter.addEventListener('change', filterTickets);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      statusFilter.value = 'Todos';
+      filterTickets();
+    });
+  </script>
+</body></html>

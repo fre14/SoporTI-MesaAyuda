@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Base de Conocimiento — SoporTI OTI UNSCH</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-container": "#0b3d91",
+            "tertiary": "#521a00",
+            "on-background": "#0b1c30",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#ffdbcd",
+            "tertiary-fixed-dim": "#ffb597",
+            "tertiary-container": "#762900",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#ffdead",
+            "primary-fixed": "#dae2ff",
+            "on-primary-fixed": "#001947",
+            "on-secondary-fixed-variant": "#604100",
+            "on-surface-variant": "#434652",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-primary-container": "#8dadff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#144296",
+            "outline": "#747783",
+            "on-secondary-container": "#6a4800",
+            "secondary": "#7f5700",
+            "surface-container-high": "#dce9ff",
+            "on-surface": "#0b1c30",
+            "on-primary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "primary": "#002869",
+            "on-tertiary-container": "#ff9162",
+            "surface-bright": "#f8f9ff",
+            "secondary-container": "#feb316",
+            "secondary-fixed-dim": "#ffba3b",
+            "on-tertiary-fixed": "#360f00",
+            "surface-container-highest": "#d3e4fe",
+            "outline-variant": "#c4c6d3",
+            "surface-tint": "#345baf",
+            "on-error-container": "#93000a",
+            "surface": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#e5eeff",
+            "background": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b1c5ff",
+            "on-secondary-fixed": "#281900",
+            "error": "#ba1a1a",
+            "surface-container-low": "#eff4ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Barra superior institucional -->
+<header class="bg-primary-container text-on-primary shadow-md sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-extrabold text-sm shadow-sm">
+          TI
+        </div>
+<a class="font-headline font-extrabold text-lg tracking-tight text-on-primary" href="#">
+          SoporTI <span class="font-semibold text-primary-fixed">OTI - UNSCH</span>
+</a>
+</div>
+<!-- Enlaces de navegación (Web) -->
+<nav class="hidden md:flex items-center gap-2 h-full">
+<a class="px-4 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-primary/40 transition-colors" href="#">
+          Mis tickets
+        </a>
+<a class="px-4 py-2 rounded-lg text-sm font-semibold text-on-primary bg-primary/60 border-b-2 border-secondary-container" href="#">
+          Base de conocimiento
+        </a>
+</nav>
+<!-- Perfil de usuario y Cerrar sesión -->
+<div class="flex items-center gap-3 sm:gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed font-bold text-xs flex items-center justify-center">
+            CM
+          </div>
+<div class="hidden sm:block text-left leading-tight">
+<p class="text-sm font-semibold text-on-primary">Carlos Mendoza</p>
+<p class="text-xs text-primary-fixed">Técnico OTI</p>
+</div>
+</div>
+<div class="h-5 w-px bg-primary-fixed/30 hidden sm:block"></div>
+<a class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary-fixed hover:text-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-base" data-icon="logout">logout</span>
+<span class="hidden sm:inline">Cerrar sesión</span>
+</a>
+</div>
+</div>
+<!-- Navegación móvil -->
+<div class="md:hidden bg-primary px-4 py-2 flex items-center gap-2 overflow-x-auto">
+<a class="px-3 py-1.5 rounded-lg text-xs font-medium text-primary-fixed whitespace-nowrap" href="#">
+        Mis tickets
+      </a>
+<a class="px-3 py-1.5 rounded-lg text-xs font-semibold text-on-secondary-fixed bg-secondary-container whitespace-nowrap" href="#">
+        Base de conocimiento
+      </a>
+</div>
+</header>
+<!-- Banner/Hero institucional compacto -->
+<section class="bg-primary-container text-on-primary py-10 sm:py-12 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-secondary-container"></div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/60 text-secondary-fixed text-xs font-semibold mb-3">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+        Portal de Autoatención
+      </span>
+<h1 class="font-headline font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-on-primary">
+        Base de Conocimiento — Autoatención OTI
+      </h1>
+<p class="mt-2.5 text-sm sm:text-base text-primary-fixed max-w-2xl mx-auto">
+        Encuentra guías paso a paso para resolver fallas frecuentes antes de registrar un ticket
+      </p>
+<!-- Barra de búsqueda prominente -->
+<div class="mt-7 max-w-2xl mx-auto">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-xl pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-surface-container-lowest text-on-surface placeholder-on-surface-variant text-sm sm:text-base shadow-lg border-0 focus:ring-2 focus:ring-secondary-container outline-none" id="kb-search" placeholder="Buscar soluciones: WiFi, correo, impresora, sistema académico..." type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Contenido principal -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Barra de filtros y acción -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+<!-- Chips de categoría -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0" id="category-filters">
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-semibold bg-primary-container text-on-primary shadow-sm whitespace-nowrap transition-all" data-category="Todas">
+          Todas
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary-container hover:text-primary-container whitespace-nowrap transition-all" data-category="Internet y WiFi">
+          Internet y WiFi
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary-container hover:text-primary-container whitespace-nowrap transition-all" data-category="Correo Institucional">
+          Correo Institucional
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary-container hover:text-primary-container whitespace-nowrap transition-all" data-category="Equipos de Laboratorio">
+          Equipos de Laboratorio
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary-container hover:text-primary-container whitespace-nowrap transition-all" data-category="Impresoras">
+          Impresoras
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary-container hover:text-primary-container whitespace-nowrap transition-all" data-category="Sistema Académico">
+          Sistema Académico
+        </button>
+</div>
+<!-- Botón + Nuevo artículo (visible para técnico/admin) -->
+<div class="flex justify-end shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary-container text-on-secondary-fixed font-semibold text-sm shadow-sm hover:bg-secondary-fixed-dim active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+          + Nuevo artículo
+        </button>
+</div>
+</div>
+<!-- Grilla responsiva de 3 columnas -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles-grid">
+<!-- Tarjeta 1 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Internet y WiFi">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+              Internet y WiFi
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              94% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Conexión a la red WiFi institucional UNSCH-Campus
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Configura tu laptop o teléfono móvil para conectarte de forma segura a la red inalámbrica universitaria usando tus credenciales institucionales.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 12 Mar 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+<!-- Tarjeta 2 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Correo Institucional">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">
+              Correo Institucional
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              91% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Recuperación de contraseña del correo @unsch.edu.pe
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Pasos para restablecer tu clave de acceso mediante tu correo alternativo o número celular vinculado en la plataforma de identidad OTI.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 08 Mar 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+<!-- Tarjeta 3 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Sistema Académico">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-container-high text-on-primary-fixed-variant">
+              Sistema Académico
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              88% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Solución de error de sesión al registrar notas o matrícula
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Aprende a limpiar la caché del navegador y verificar los permisos de ventanas emergentes cuando el Sistema Académico cierra tu sesión.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 05 Mar 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+<!-- Tarjeta 4 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Impresoras">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+              Impresoras
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              89% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Agregar impresora compartida en red de oficina administrativa
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Instrucciones para instalar los controladores de impresoras multifuncionales conectadas por IP en Windows 10 y Windows 11.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 01 Mar 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+<!-- Tarjeta 5 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Equipos de Laboratorio">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-container text-on-surface">
+              Equipos de Laboratorio
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              92% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Proyector multimedia sin señal HDMI en aulas y laboratorios
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Verifica la fuente de entrada del proyector y utiliza el atajo de teclado Windows + P para duplicar o extender la pantalla correctamente.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 26 Feb 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+<!-- Tarjeta 6 -->
+<article class="kb-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-category="Internet y WiFi">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+              Internet y WiFi
+            </span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+              86% útil
+            </span>
+</div>
+<h2 class="font-headline font-bold text-lg text-on-surface leading-snug mb-2">
+            Acceso remoto mediante VPN institucional para docentes
+          </h2>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">
+            Descarga e instala el cliente VPN oficial de la OTI para acceder a repositorios internos y sistemas administrativos desde fuera del campus.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Actualizado: 20 Feb 2025</span>
+<a class="font-semibold text-primary-container hover:text-primary inline-flex items-center gap-1 transition-colors" href="#">
+            Leer guía completa →
+          </a>
+</div>
+</article>
+</div>
+<!-- Estado vacío cuando no hay coincidencias -->
+<div class="hidden text-center py-12 bg-surface-container-lowest rounded-xl border border-outline-variant/60 mt-6" id="empty-state">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2" data-icon="search_off">search_off</span>
+<p class="font-semibold text-on-surface">No se encontraron guías con ese criterio</p>
+<p class="text-sm text-on-surface-variant mt-1">Intenta con otra palabra clave o selecciona otra categoría.</p>
+</div>
+<!-- Sección CTA destacada -->
+<section class="mt-12 bg-surface-container-low border border-outline-variant/70 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+<div class="flex items-start sm:items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">
+            ¿No encontraste solución? Registrar nuevo ticket
+          </h3>
+<p class="text-sm text-on-surface-variant mt-0.5">
+            Nuestro equipo técnico de la OTI atenderá tu solicitud a la brevedad según los acuerdos de nivel de servicio.
+          </p>
+</div>
+</div>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary font-semibold text-sm shadow-sm hover:bg-primary active:scale-95 transition-all whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="confirmation_number">confirmation_number</span>
+        Registrar nuevo ticket
+      </a>
+</section>
+</main>
+<!-- Footer institucional OTI UNSCH (Shared Component) -->
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline bottom-0 w-full">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-6 font-body text-sm">
+<a class="text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 Active: scale-95 transition-transform duration-150" href="#">Base de Conocimiento</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 Active: scale-95 transition-transform duration-150" href="#">Políticas de Uso</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 Active: scale-95 transition-transform duration-150" href="#">Soporte OTI</a>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const searchInput = document.getElementById('kb-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.kb-card');
+      const emptyState = document.getElementById('empty-state');
+      let activeCategory = 'Todas';
+
+      function filterArticles() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const matchesCategory = activeCategory === 'Todas' || category === activeCategory;
+          const matchesSearch = query === '' || text.includes(query);
+
+          if (matchesCategory && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.getAttribute('data-category');
+          filterChips.forEach((c) => {
+            c.classList.remove('bg-primary-container', 'text-on-primary', 'font-semibold', 'shadow-sm');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'font-medium', 'border', 'border-outline-variant');
+          });
+          chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'font-medium', 'border', 'border-outline-variant');
+          chip.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold', 'shadow-sm');
+          filterArticles();
+        });
+      });
+
+      searchInput.addEventListener('input', filterArticles);
+    })();
+  </script>
+</body></html>

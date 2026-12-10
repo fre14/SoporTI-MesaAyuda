@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nuevo ticket - SoporTI | OTI UNSCH</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#747783",
+            "tertiary-container": "#762900",
+            "surface-container-high": "#dce9ff",
+            "primary-fixed": "#dae2ff",
+            "surface-variant": "#d3e4fe",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#8dadff",
+            "surface": "#f8f9ff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#ffdbcd",
+            "on-surface-variant": "#434652",
+            "on-secondary-fixed-variant": "#604100",
+            "on-primary-fixed-variant": "#144296",
+            "inverse-surface": "#213145",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary-container": "#ff9162",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffdead",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb597",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary-container": "#6a4800",
+            "outline-variant": "#c4c6d3",
+            "on-secondary-fixed": "#281900",
+            "tertiary": "#521a00",
+            "secondary-container": "#feb316",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "primary-container": "#0b3d91",
+            "primary": "#002869",
+            "on-error-container": "#93000a",
+            "on-background": "#0b1c30",
+            "secondary": "#7f5700",
+            "surface-dim": "#cbdbf5",
+            "inverse-primary": "#b1c5ff",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-tertiary-fixed-variant": "#7c2e04",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#001947",
+            "on-surface": "#0b1c30",
+            "surface-tint": "#345baf",
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#ffba3b",
+            "surface-container": "#e5eeff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-highest": "#d3e4fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<header class="bg-primary-container text-on-primary shadow-md sticky top-0 z-30">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-extrabold text-lg shadow-sm">
+            S
+          </div>
+<div class="flex flex-col">
+<span class="font-extrabold text-lg tracking-tight leading-none text-on-primary">SoporTI</span>
+<span class="text-[11px] font-medium text-primary-fixed tracking-wide leading-tight">OTI - UNSCH</span>
+</div>
+</a>
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2">
+<a class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-on-primary/15 text-on-primary transition-colors" href="#">
+            Mis tickets
+          </a>
+<a class="px-3.5 py-2 rounded-lg text-sm font-medium text-primary-fixed hover:text-on-primary hover:bg-on-primary/10 transition-colors" href="#">
+            Base de conocimiento
+          </a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2.5 bg-primary/40 px-3 py-1.5 rounded-full">
+<span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-fixed text-xs font-bold flex items-center justify-center">
+            LH
+          </span>
+<span class="text-xs font-medium text-on-primary">
+            Lucía Huamán · Estudiante
+          </span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-primary-fixed hover:text-on-primary hover:bg-on-primary/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="hidden sm:inline">Cerrar sesión</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
+<nav aria-label="Ruta de navegación" class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+<a class="hover:text-primary-container font-medium transition-colors" href="#">Mis tickets</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold">Nuevo ticket</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant/60 shadow-sm p-6 md:p-8">
+<div class="mb-6 pb-5 border-b border-outline-variant/40">
+<h1 class="font-headline text-2xl font-bold text-on-surface tracking-tight">
+            Registrar nueva solicitud de soporte TI
+          </h1>
+<p class="text-sm text-on-surface-variant mt-1.5">
+            Complete los detalles del incidente o requerimiento para asignarlo al especialista correspondiente de la OTI.
+          </p>
+</div>
+<form class="space-y-6" id="ticketForm" onsubmit="handleSubmit(event)">
+<div>
+<label class="block text-sm font-semibold text-on-surface mb-2" for="categoria">
+              Categoría <span class="text-error">*</span>
+</label>
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm focus:border-primary-container focus:ring-primary-container py-2.5 px-3.5" id="categoria" name="categoria" required="">
+<option disabled="" selected="" value="">Seleccione una categoría...</option>
+<option value="internet-wifi">Internet y WiFi Institucional</option>
+<option value="correo">Correo Institucional</option>
+<option value="laboratorio">Equipos de Laboratorio</option>
+<option value="impresoras">Impresoras y Periféricos</option>
+<option value="sistema-academico">Sistema Académico</option>
+</select>
+</div>
+<div>
+<span class="block text-sm font-semibold text-on-surface mb-2">
+              Prioridad <span class="text-error">*</span>
+</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="prioritySelector">
+<button class="priority-card text-left p-3.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:border-primary-container transition-all" data-priority="critica" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-error">Crítica</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant block">SLA: 4 h</span>
+</button>
+<button class="priority-card text-left p-3.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:border-primary-container transition-all" data-priority="alta" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-tertiary-container">Alta</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant block">SLA: 8 h</span>
+</button>
+<button class="priority-card text-left p-3.5 rounded-lg border-2 border-primary-container bg-primary-fixed/40 transition-all" data-priority="media" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-primary-container">Media</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant block">SLA: 24 h</span>
+</button>
+<button class="priority-card text-left p-3.5 rounded-lg border border-outline-variant/70 bg-surface-container-lowest hover:border-primary-container transition-all" data-priority="baja" type="button">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-on-surface">Baja</span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant block">SLA: 72 h</span>
+</button>
+</div>
+<input id="prioridadInput" name="prioridad" type="hidden" value="media"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface mb-2">
+              Ubicación / Ambiente <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<select class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm focus:border-primary-container focus:ring-primary-container py-2.5 px-3.5" id="ambiente" name="ambiente" required="">
+<option disabled="" selected="" value="">Seleccione sede o pabellón...</option>
+<option value="ciudad-universitaria">Ciudad Universitaria - Pabellones</option>
+<option value="laboratorios-centrales">Laboratorios Centrales de Cómputo</option>
+<option value="biblioteca-central">Biblioteca Central</option>
+<option value="rectorado">Local Central / Rectorado</option>
+<option value="facultad-ingenieria">Facultad de Ingeniería de Minas, Geología y Civil</option>
+</select>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm placeholder:text-outline focus:border-primary-container focus:ring-primary-container py-2.5 px-3.5" id="detalleUbicacion" name="detalleUbicacion" placeholder="Ej. Pabellón H - Lab 01" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface mb-2" for="titulo">
+              Título del problema <span class="text-error">*</span>
+</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm placeholder:text-outline focus:border-primary-container focus:ring-primary-container py-2.5 px-3.5" id="titulo" name="titulo" placeholder="Resumen breve del inconveniente (ej. Sin acceso a red WiFi en aula 204)" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface mb-2" for="descripcion">
+              Descripción detallada <span class="text-error">*</span>
+</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm placeholder:text-outline focus:border-primary-container focus:ring-primary-container py-2.5 px-3.5" id="descripcion" name="descripcion" placeholder="Describa qué sucedió, desde cuándo ocurre, mensajes de error mostrados y cualquier detalle útil para el diagnóstico..." required="" rows="5"></textarea>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-outline-variant text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors" onclick="window.history.back()" type="button">
+              Cancelar
+            </button>
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors shadow-sm inline-flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+              Enviar ticket
+            </button>
+</div>
+</form>
+</section>
+<aside class="lg:col-span-4 space-y-4">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 border-t-4 border-t-secondary-container shadow-sm p-6">
+<div class="flex items-start gap-3 mb-5">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/60 text-on-secondary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</div>
+<div>
+<h2 class="font-headline text-base font-bold text-on-surface leading-snug">
+                Artículos sugeridos de la Base de Conocimiento
+              </h2>
+<p class="text-xs text-on-surface-variant mt-1">
+                Revise estas guías rápidas antes de enviar su ticket.
+              </p>
+</div>
+</div>
+<div class="space-y-3">
+<article class="p-4 rounded-lg bg-surface-container-low/70 border border-outline-variant/40 hover:border-primary-container/50 transition-colors">
+<h3 class="text-sm font-semibold text-on-surface mb-1">
+                Cómo conectarse al WiFi UNSCH-Campus
+              </h3>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-2.5">
+                Pasos para configurar sus credenciales institucionales en Windows, macOS, Android e iOS.
+              </p>
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+                Leer solución
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</article>
+<article class="p-4 rounded-lg bg-surface-container-low/70 border border-outline-variant/40 hover:border-primary-container/50 transition-colors">
+<h3 class="text-sm font-semibold text-on-surface mb-1">
+                Recuperación de correo @unsch.edu.pe
+              </h3>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-2.5">
+                Restablezca su contraseña o desbloquee su cuenta institucional mediante verificación en dos pasos.
+              </p>
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+                Leer solución
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</article>
+<article class="p-4 rounded-lg bg-surface-container-low/70 border border-outline-variant/40 hover:border-primary-container/50 transition-colors">
+<h3 class="text-sm font-semibold text-on-surface mb-1">
+                Impresora en red sin conexión
+              </h3>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-2.5">
+                Verifique la cola de impresión, dirección IP asignada y reinicio del servicio de spooler.
+              </p>
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-primary-container hover:text-primary transition-colors" href="#">
+                Leer solución
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</article>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="docked full-width bottom-0 border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface mt-auto">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="font-body text-sm text-on-surface-variant dark:text-surface-variant text-center sm:text-left">
+        © 2025 Oficina de Tecnologías de la Información (OTI) – UNSCH. Todos los derechos reservados.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Base de Conocimiento</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Políticas de Uso</a>
+<a class="font-body text-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Soporte OTI</a>
+</div>
+</div>
+</footer>
+<script>
+    const priorityCards = document.querySelectorAll('.priority-card');
+    const priorityInput = document.getElementById('prioridadInput');
+
+    priorityCards.forEach(card => {
+      card.addEventListener('click', () => {
+        priorityCards.forEach(c => {
+          c.classList.remove('border-2', 'border-primary-container', 'bg-primary-fixed/40');
+          c.classList.add('border', 'border-outline-variant/70', 'bg-surface-container-lowest');
+        });
+        card.classList.remove('border', 'border-outline-variant/70', 'bg-surface-container-lowest');
+        card.classList.add('border-2', 'border-primary-container', 'bg-primary-fixed/40');
+        priorityInput.value = card.dataset.priority;
+      });
+    });
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const btn = event.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span> Enviando...';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        alert('Ticket registrado correctamente. Se ha asignado el código TK-2049.');
+      }, 600);
+    }
+  </script>
+</body></html>
