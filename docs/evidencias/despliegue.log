@@ -1,0 +1,11 @@
+Despliegue de SoporTI en Cloudflare - 2026-12-10T13:27:50.469Z
+SoporTI - Mesa de Ayuda TI (OTI UNSCH) :: despliegue en Cloudflare
+
+=== 1. Verificar sesión de Cloudflare ===
+> npx wrangler whoami
+No hay sesión activa: se abrirá el navegador. Pulsa 'Allow' en la página de Cloudflare.
+
+=== 1b. Iniciar sesión (wrangler login) ===
+> npx wrangler login
+
+ERROR: el paso "1b. Iniciar sesión (wrangler login)" terminó con código 3221226505.
