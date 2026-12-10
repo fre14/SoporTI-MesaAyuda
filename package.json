@@ -1,0 +1,37 @@
+{
+  "name": "soporti-mesa-ayuda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SoporTI – Mesa de Ayuda TI de la OTI - UNSCH",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:wrangler": "vite build && wrangler dev",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:smoke": "node tests/api-smoke.mjs",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply soporti-db --local",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.0.0"
+  }
+}
